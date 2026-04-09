@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pine Notebook</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <script>
+      try {
+        if (localStorage.getItem('notebook-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      #app-splash {
+        box-sizing: border-box;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin: 0;
+        padding: 24px;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      #app-splash img {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        object-fit: cover;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      }
+      html.dark #app-splash img {
+        box-shadow: 0 4px 28px rgba(0, 0, 0, 0.35);
+      }
+      #app-splash .app-splash-title {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      html:not(.dark) #app-splash {
+        background: #f8fafc;
+        color: #141f2a;
+      }
+      html.dark #app-splash {
+        background: #0a100e;
+        color: #ecf5f0;
+      }
+    </style>
+  </head>
+  <body class="overflow-hidden m-0">
+    <div id="root">
+      <div id="app-splash" aria-hidden="true">
+        <img src="./icon.png" width="72" height="72" alt="" />
+        <span class="app-splash-title">Pine Notebook</span>
+      </div>
+    </div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+appId: com.pinenotebook.app
+productName: Pine Notebook
+icon: resources/icon.png
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - node_modules/**/*
+  - package.json
+extraResources:
+  - from: resources/icon.png
+    to: icon.png
+mac:
+  icon: resources/icon.png
+  target: dmg
+  category: public.app-category.productivity
+win:
+  target: nsis
+linux:
+  target: AppImage

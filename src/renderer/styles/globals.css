@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --th-base: 255 255 255;
+    --th-surface: 246 248 250;
+    --th-raised: 237 240 243;
+    --th-overlay: 220 225 230;
+    --th-border: 210 215 222;
+    --th-fg: 20 25 35;
+    --th-fg2: 55 65 80;
+    --th-fg3: 105 115 130;
+    --th-fg4: 155 162 175;
+  }
+
+  .dark {
+    --th-base: 10 16 14;
+    --th-surface: 18 28 24;
+    --th-raised: 28 42 36;
+    --th-overlay: 42 58 50;
+    --th-border: 48 64 56;
+    --th-fg: 236 245 240;
+    --th-fg2: 198 210 204;
+    --th-fg3: 145 158 152;
+    --th-fg4: 98 110 104;
+  }
+
+  * {
+    border-color: rgb(var(--th-border) / 0.5);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--th-overlay));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--th-fg4));
+  }
+
+  ::selection {
+    background: rgb(16 185 129 / 0.25);
+  }
+
+  .dark ::selection {
+    background: rgb(52 211 153 / 0.35);
+  }
+
+  /** Page / in-editor search: make the active match (selection) easy to see */
+  [data-page-search-active='true'] textarea::selection,
+  [data-page-search-active='true'] input[type='text']::selection,
+  [data-page-search-active='true'] input[type='password']::selection {
+    background: rgb(234 179 8 / 0.5);
+  }
+
+  .dark [data-page-search-active='true'] textarea::selection,
+  .dark [data-page-search-active='true'] input[type='text']::selection,
+  .dark [data-page-search-active='true'] input[type='password']::selection {
+    background: rgb(250 204 21 / 0.4);
+  }
+}
+
+@layer components {
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
