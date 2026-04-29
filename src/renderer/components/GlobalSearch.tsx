@@ -90,6 +90,19 @@ export default function GlobalSearch() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.isComposing) return;
 
+      const mod = e.metaKey || e.ctrlKey;
+      if (mod && (e.key === 'c' || e.key === 'C')) {
+        if (resultsRef.current.length === 0) return;
+        const active = document.activeElement;
+        if (active instanceof HTMLInputElement && active === inputRef.current) {
+          if (active.selectionStart !== active.selectionEnd) return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        copySelected();
+        return;
+      }
+
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
@@ -227,6 +240,12 @@ export default function GlobalSearch() {
             </span>
             <span>
               <kbd className="px-1 py-0.5 rounded bg-th-raised font-mono">Shift+Enter</kbd> copy
+            </span>
+            <span>
+              <kbd className="px-1 py-0.5 rounded bg-th-raised font-mono">
+                {navigator.platform.includes('Mac') ? '⌘C' : 'Ctrl+C'}
+              </kbd>{' '}
+              copy match
             </span>
             <span>
               <kbd className="px-1 py-0.5 rounded bg-th-raised font-mono">Click row</kbd> copy

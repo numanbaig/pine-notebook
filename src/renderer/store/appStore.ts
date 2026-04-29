@@ -71,6 +71,7 @@ interface AppState {
   flushBeforeNavigation: () => Promise<void>;
 
   exportPageToFile: () => Promise<ExportPageResult | undefined>;
+  exportAllPagesToFolder: () => Promise<ExportAllPagesResult>;
   importPageFromFile: () => Promise<ImportPageResult>;
 }
 
@@ -99,6 +100,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     if (!id) return undefined;
     await get().flushBeforeNavigation();
     return window.notebook.exportPageFile(id);
+  },
+
+  exportAllPagesToFolder: async () => {
+    await get().flushBeforeNavigation();
+    return window.notebook.exportAllPages();
   },
 
   importPageFromFile: async () => {

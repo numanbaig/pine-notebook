@@ -2,6 +2,10 @@ type ExportPageResult =
   | { ok: true; filePath: string }
   | { ok: false; canceled?: boolean; error?: string };
 
+type ExportAllPagesResult =
+  | { ok: true; folderPath: string; count: number }
+  | { ok: false; canceled?: boolean; error?: string };
+
 type ImportPageResult =
   | { ok: true; pageId: string }
   | { ok: false; canceled?: boolean; error?: string };
@@ -20,6 +24,7 @@ interface NotebookAPI {
   getTrash: () => Promise<Page[]>;
   permanentlyDeletePage: (id: string) => Promise<void>;
   exportPageFile: (pageId: string) => Promise<ExportPageResult>;
+  exportAllPages: () => Promise<ExportAllPagesResult>;
   importPageFile: () => Promise<ImportPageResult>;
 
   getBlocks: (pageId: string) => Promise<Block[]>;

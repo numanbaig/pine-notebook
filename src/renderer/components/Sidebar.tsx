@@ -11,6 +11,7 @@ export default function Sidebar() {
     showTrash,
     setShowTrash,
     importPageFromFile,
+    exportAllPagesToFolder,
   } = useAppStore();
 
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -79,6 +80,26 @@ export default function Sidebar() {
 
       {/* Trash */}
       <div className="p-2 border-t border-th-border/50 space-y-1">
+        <button
+          type="button"
+          onClick={async () => {
+            const r = await exportAllPagesToFolder();
+            if (r.ok) {
+              window.alert(
+                `Exported ${r.count} page${r.count === 1 ? '' : 's'} into folder:\n${r.folderPath}`
+              );
+            } else if (!r.ok && 'error' in r && r.error) {
+              window.alert(r.error);
+            }
+          }}
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-th-fg-3 hover:bg-th-raised hover:text-th-fg transition-colors"
+          title="Creates a “Pine Notebook” folder here with one .txt file per page (page titles as file names)"
+        >
+          <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Export all pages…
+        </button>
         <button
           onClick={() => setShowTrash(!showTrash)}
           className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors ${

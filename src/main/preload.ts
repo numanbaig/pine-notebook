@@ -19,6 +19,7 @@ const api = {
   getTrash: () => ipcRenderer.invoke('pages:getTrash'),
   permanentlyDeletePage: (id: string) => ipcRenderer.invoke('pages:permanentlyDelete', id),
   exportPageFile: (pageId: string) => ipcRenderer.invoke('pages:exportFile', pageId),
+  exportAllPages: () => ipcRenderer.invoke('pages:exportAll'),
   importPageFile: () => ipcRenderer.invoke('pages:importFile'),
 
   // Blocks
